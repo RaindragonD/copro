@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CoPro: Coding Agents Author Dexterous Policies as Contact Processes</title>
-  <meta name="description" content="A coding agent has the physical sense to write the objective of a dexterous task, but not the muscle memory to control a hand. CoPro splits the problem accordingly.">
+  <title>From Physical Reasoning to Motor Control: Dexterous Policies as Contact Processes with Coding Agents</title>
+  <meta name="description" content="A coding agent chooses the contacts of a dexterous task; planning and reinforcement learning turn them into a policy for a robot hand, without demonstrations.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
-  <script src="process.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="main.js?v=3" defer></script>
+  <script src="process.js?v=3" defer></script>
+  <script src="tasks.js?v=3" defer></script>
 </head>
 <body>
   <header class="hero">
-    <p class="eyebrow reveal">CoPro</p>
-    <h1 class="reveal">Physical Sense, Not Muscle Memory</h1>
-    <p class="subtitle reveal">Coding Agents Author Dexterous Policies as Contact Processes</p>
+    <h1 class="reveal">From Physical Reasoning to Motor Control</h1>
+    <p class="subtitle reveal">Dexterous Policies as Contact Processes with Coding Agents</p>
     <p class="authors reveal">Anonymous Authors</p>
     <nav class="links reveal">
       <a class="button" aria-disabled="true">Paper</a>
@@ -26,8 +26,10 @@
   </header>
 
   <main>
+    <p class="definition reveal">Say how a person would do it. Get a policy for a robot hand, <strong>without demonstrations.</strong></p>
+
     <section id="manipulation">
-      <h2 class="reveal">Tool use and in-hand manipulation</h2>
+      <h2 class="reveal">Tool use and <span class="whole">in-hand</span> manipulation</h2>
       <p class="lead reveal">On the real hand. Sped-up stretches are marked in the corner.</p>
       <div class="tabs" role="group" aria-label="Task">
         <button type="button" data-panel="hammer" aria-pressed="true">Hammering</button>
@@ -64,6 +66,73 @@
       </div>
     </section>
 
+    <section id="idea">
+      <h2 class="reveal">Dexterity is built from <em>moments of rest.</em></h2>
+      <p class="lead reveal">To pick up a hammer, we tip it, bring the fingers under, and close the grip. At each pause, the contacts hold the hammer in a stable force equilibrium.</p>
+      <ol class="rests reveal">
+        <li><img src="videos/process/hammer-tilt.jpg" width="440" height="380" loading="lazy" alt="The hand holding the hammer at rest: tilt">tilt</li>
+        <li><img src="videos/process/hammer-reach.jpg" width="440" height="380" loading="lazy" alt="The hand holding the hammer at rest: reach">reach</li>
+        <li><img src="videos/process/hammer-regrip.jpg" width="440" height="380" loading="lazy" alt="The hand holding the hammer at rest: regrip">regrip</li>
+        <li><img src="videos/process/hammer-turn.jpg" width="440" height="380" loading="lazy" alt="The hand holding the hammer at rest: turn">turn</li>
+        <li><img src="videos/process/hammer-power.jpg" width="440" height="380" loading="lazy" alt="The hand holding the hammer at rest: power grip">power grip</li>
+        <li><img src="videos/process/hammer-face-down.jpg" width="440" height="380" loading="lazy" alt="The hand holding the hammer at rest: face down">face down</li>
+      </ol>
+    </section>
+
+    <section id="method">
+      <h2 class="reveal">The agent chooses the contacts. <em>Planning and practice</em> move the hand.</h2>
+      <p class="lead reveal">A coding agent can reason about what holds an object. It cannot yet command the 22 joints of a hand.</p>
+      <div class="stepper" id="stepper" role="group" aria-label="Step of the method"></div>
+      <ol class="walkthrough" id="walkthrough">
+        <li>
+          <div class="words">
+            <h3>Say what to do.</h3>
+            <p>A task is an objective and a strategy, in everyday words.</p>
+            <blockquote>Touch the handle, well behind the centre of mass, with the index and the thumb, then pinch it and tilt it up, the head resting on the floor&nbsp;…</blockquote>
+            <p class="out">Objective<span>lifted, striking face down, held still</span></p>
+          </div>
+          <img src="videos/process/hammer-start.jpg" width="880" height="760" loading="lazy" alt="A hammer lying on its side">
+        </li>
+        <li>
+          <div class="words">
+            <h3>The agent writes a contact process.</h3>
+            <p>It lists the equilibria to pass through, and at each one which parts of the hand touch the object, where, and why.</p>
+            <p class="out">Contact process<span><a href="#hammer-process">explore it step by step</a></span></p>
+          </div>
+          <video data-src="videos/process/hammer-process" poster="videos/process/hammer-start.jpg" muted loop playsinline preload="none" aria-label="The contacts of each step appear as pins on the hammer"></video>
+        </li>
+        <li>
+          <div class="words">
+            <h3>The planner finds the motion.</h3>
+            <p>At each equilibrium it finds a hand posture and the finger forces that hold the object, and tests them in simulation. Then it plans the motion from one to the next.</p>
+            <p class="out">Planned motion<span><a href="#hammer-plan">explore it step by step</a></span></p>
+          </div>
+          <video data-src="videos/process/hammer-plan" poster="videos/process/hammer-reach.jpg" muted loop playsinline preload="none" aria-label="The hand carries out the planned motion"></video>
+        </li>
+        <li>
+          <div class="words">
+            <h3>If a step fails, the agent hears why.</h3>
+            <p>It changes the contacts and tries again. This is from the hammer’s log.</p>
+            <p class="out">Feedback<span>revised contact process</span></p>
+          </div>
+          <ol class="log">
+            <li class="bad"><b>Rejected</b><span>At <i>reach</i>, the index is 4&nbsp;mm from its point and the thumb 2.2&nbsp;mm.</span></li>
+            <li><b>Cause</b><span>The middle finger, 19&nbsp;mm behind the index, crowds the pinch.</span></li>
+            <li><b>Change</b><span>Move the middle, ring and little fingers back along the handle, and slide the index lower.</span></li>
+            <li class="good"><b>Passed</b><span>Every finger reaches its point.</span></li>
+          </ol>
+        </li>
+        <li>
+          <div class="words">
+            <h3>Practice closes the loop.</h3>
+            <p>Reinforcement learning trains a policy that corrects the planned motion as it runs, under randomized dynamics and random pushes. That policy runs on the real hand.</p>
+            <p class="out">Policy<span><a href="#manipulation">see it on the real hand</a></span></p>
+          </div>
+          <video data-src="videos/process/hammer-policy" poster="videos/process/hammer-face-down.jpg" muted loop playsinline preload="none" aria-label="The policy picks the hammer up and swings it in simulation"></video>
+        </li>
+      </ol>
+    </section>
+
     <section id="grasping">
       <h2 class="reveal">Functional grasping</h2>
       <p class="lead reveal">Each object is picked up the way it is used.</p>
@@ -89,6 +158,20 @@
           <figcaption>Marker</figcaption>
         </figure>
       </div>
+    </section>
+
+    <section id="tasks">
+      <h2 class="reveal">One language, <em>many tasks.</em></h2>
+      <p class="lead reveal">Each clip is a solved plan, played in simulation. Pick one.</p>
+      <div class="player">
+        <video id="player" muted loop playsinline aria-label="The chosen task"></video>
+        <div>
+          <h3 id="player-title"></h3>
+          <p id="player-group"></p>
+          <blockquote id="player-strategy"></blockquote>
+        </div>
+      </div>
+      <div class="wall" id="wall"></div>
     </section>
   </main>
 

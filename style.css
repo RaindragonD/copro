@@ -3,6 +3,7 @@
   --p292: #69b3e7;
   --p292-dark: #3a627f;
   --p292-light: #e4f1fb;
+  --p292-strong: #2676ae; /* its shade for words on white */
   --text: #111;
   --muted: #555;
   --rule: #e6e6e6;
@@ -21,37 +22,30 @@ body {
 
 /* Hero */
 .hero {
-  max-width: 900px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 96px 24px 64px;
+  padding: 64px 24px 32px;
   text-align: center;
-}
-.eyebrow {
-  margin: 0 0 16px;
-  color: var(--p292-dark);
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-size: 14px;
 }
 h1 {
   margin: 0;
-  font-size: clamp(28px, 4vw, 40px);
-  line-height: 1.15;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.05;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 .subtitle {
   margin: 18px 0 0;
   font-size: clamp(17px, 2vw, 20px);
   color: var(--muted);
 }
-.authors { margin: 32px 0 0; }
+.authors { margin: 18px 0 0; }
 .links {
   display: flex;
   gap: 12px;
   justify-content: center;
-  margin-top: 32px;
+  margin-top: 20px;
 }
 .button {
   padding: 9px 22px;
@@ -66,28 +60,101 @@ h1 {
 .button:hover { background: var(--text); color: #fff; }
 .button[aria-disabled="true"] { opacity: 0.35; pointer-events: none; }
 
-/* Sections */
-main section {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 72px 24px;
-  border-top: 1px solid var(--rule);
-}
+/* Sections: one centred statement each, then what shows it. */
+html { scroll-behavior: smooth; }
+main section { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
 h2 {
-  margin: 0 0 8px;
-  font-size: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: clamp(26px, 3.4vw, 36px);
+  line-height: 1.12;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-wrap: balance;
 }
-h2::after {
-  content: "";
-  display: block;
-  width: 40px;
-  height: 3px;
-  margin-top: 12px;
-  background: var(--p292);
+h2 em { color: var(--p292-strong); font-style: normal; }
+h3 { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
+.lead { max-width: 820px; margin: 10px auto 26px; color: var(--muted); font-size: 16px; text-align: center; text-wrap: balance; }
+.definition { max-width: 720px; margin: 0 auto; padding: 0 24px; font-size: clamp(18px, 2vw, 21px); line-height: 1.45; text-align: center; text-wrap: balance; }
+blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--p292); color: var(--muted); font-style: italic; }
+
+.whole { white-space: nowrap; }
+
+/* The equilibria of picking up the hammer. */
+.rests { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; text-align: center; font-weight: 500; font-size: 15px; }
+.rests img { display: block; width: 100%; height: auto; margin-bottom: 6px; }
+@media (max-width: 760px) { .rests { grid-template-columns: repeat(3, 1fr); gap: 20px 8px; } }
+
+/* The method: its headlines on one line, and the step picked below them. */
+.stepper { display: grid; grid-template-columns: repeat(5, 1fr); margin-bottom: 20px; }
+.stepper button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 15px/1.3 "Inter", sans-serif;
+  text-wrap: balance;
+  cursor: pointer;
 }
-.lead { margin: 16px 0 36px; color: var(--muted); }
+.stepper button:not(:first-child)::before { content: ""; position: absolute; top: 17px; right: calc(50% + 24px); left: calc(-50% + 24px); height: 2px; background: var(--rule); }
+.stepper b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--p292-light); color: var(--p292-dark); font-size: 16px; }
+.stepper button:hover { color: var(--p292-dark); }
+.stepper button[aria-pressed="true"] { color: var(--text); }
+.stepper button[aria-pressed="true"] b { background: var(--p292-strong); color: #fff; }
+.walkthrough { max-width: 960px; margin: 0 auto; padding: 0; list-style: none; }
+.walkthrough > li { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; min-height: 420px; }
+.walkthrough > li[hidden] { display: none; }
+.walkthrough h3 { display: none; } /* the picked headline */
+.next { margin-top: 18px; padding: 6px 16px; border: 1px solid var(--p292); border-radius: 999px; background: none; color: var(--p292-dark); font: 500 14px/1.4 "Inter", sans-serif; cursor: pointer; }
+.next:hover { background: var(--p292-light); }
+.words > p { margin: 10px 0 0; color: var(--muted); text-wrap: pretty; }
+.words blockquote { margin-top: 14px; }
+.words .out { margin-top: 16px; color: var(--text); font-weight: 600; font-size: 15px; }
+.out span { color: var(--muted); font-weight: 400; }
+.out span::before { content: "→"; margin: 0 8px; }
+.out a { color: var(--p292-strong); }
+.walkthrough video, .walkthrough > li > img { display: block; width: 100%; height: auto; aspect-ratio: 880 / 760; }
+.walkthrough > li > img { aspect-ratio: 880 / 500; object-fit: cover; object-position: bottom; }
+
+.log { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.45; }
+.log li { display: grid; grid-template-columns: 84px 1fr; padding: 14px 18px; border-radius: 10px; background: #f5f8fa; }
+.log i { font-weight: 500; font-style: normal; }
+.log .bad { background: #fdf0ee; }
+.log .bad b { color: #b3402e; }
+.log .good { background: #edf7f1; }
+.log .good b { color: #2a7d52; }
+
+@media (max-width: 760px) {
+  .stepper { margin-bottom: 14px; }
+  .stepper span { position: absolute; clip-path: inset(50%); } /* the picked headline is in the step */
+  .walkthrough > li { grid-template-columns: 1fr; gap: 12px; align-content: start; }
+  .walkthrough h3 { display: block; }
+  .walkthrough > li > :last-child { order: -1; } /* the picture, then its words */
+}
+
+/* The simulated tasks: one player over a wall of pictures, all on one screen. */
+.player { display: grid; grid-template-columns: 3fr 2fr; gap: 36px; align-items: center; max-width: 780px; margin: 0 auto 16px; }
+.player video { display: block; width: 100%; aspect-ratio: 704 / 608; }
+#player-group { margin: 4px 0 16px; color: var(--p292-strong); font-weight: 500; font-size: 15px; }
+#player-strategy { font-size: 15px; line-height: 1.55; }
+.wall { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 48px; }
+.wall h3 { margin-bottom: 4px; font-size: 14px; text-align: center; }
+.wall .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.wall button { width: 90px; padding: 4px; border: 1.5px solid transparent; border-radius: 10px; background: none; cursor: pointer; }
+.wall button img { display: block; width: 100%; height: auto; }
+.wall button:hover { border-color: var(--rule); }
+.wall button[aria-pressed="true"] { border-color: var(--p292); }
+@media (max-width: 760px) {
+  .player { grid-template-columns: 1fr; gap: 12px; }
+  .player > div { min-height: 300px; }
+  .wall button { width: 80px; }
+}
 
 /* Cards */
 .grid { display: grid; gap: 28px; }
@@ -113,7 +180,7 @@ h2::after {
 .grid.two .frame > video { aspect-ratio: 4 / 3; }
 
 /* A tab per task: its video, and links to the stages behind its policy. */
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
 .tabs button {
   padding: 8px 20px;
   border: 1px solid var(--rule);

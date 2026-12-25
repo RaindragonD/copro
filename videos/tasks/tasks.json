@@ -1,0 +1,116 @@
+[
+ {
+  "name": "marker_spinning",
+  "group": "in_hand",
+  "title": "Marker spinning",
+  "strategy": "Flip the marker end over end by half a turn in-hand with a fixed wrist by passing it through a sequence of opposing finger grips: start with index and thumb, bring in middle to pass to thumb and middle, bring the back of the index finger onto the far side and turn it onto the index fingertip pad against middle during the first half of the turn, then place the thumb on the opposite side and use thumb and index to complete the second half of the 180-degree flip. Always establish each new contact before releasing the previous one so the shaft stays held throughout."
+ },
+ {
+  "name": "ball_roll",
+  "group": "in_hand",
+  "title": "Ball roll",
+  "strategy": "Hold the ball in a cupped cradle in front of the upright palm and turn it continuously about the palm normal in repeated cycles. Keep the ball supported from below while the fingers on top turn it and reset back to their starting positions without dropping it."
+ },
+ {
+  "name": "box_gaiting",
+  "group": "in_hand",
+  "title": "Box gaiting",
+  "strategy": "Hold the rectangular box above the upward-facing palm and rotate it half a turn about the palm normal in two 90-degree finger-gaiting cycles without slipping. Start with thumb opposing middle and ring on two opposite faces, bring index and pinky onto the two perpendicular side faces, shift the thumb onto pinky's face, then release middle, ring, and pinky so thumb and index oppose each other alone. Roll the box 90 degrees with thumb and index while keeping the other fingers clear, land middle and ring alongside index, and drop index to complete the cycle; repeat once more for 180 degrees."
+ },
+ {
+  "name": "screwdriver_power_grip",
+  "group": "in_hand",
+  "title": "Screwdriver, pinch to power grip",
+  "strategy": "Start with the screwdriver held level in a precision pinch beneath a palm-down hand and swing the shaft downward until the tip points down out of the palm. Pivot the handle between opposing fingertips, then secure it in a tripod grasp so the shaft cannot swing."
+ },
+ {
+  "name": "bottle_bbq",
+  "group": "grasping",
+  "title": "Barbecue sauce",
+  "strategy": "Take the standing bottle across its body near mid-height in a precision or wide pinch opposing the thumb and fingers across the center of mass so it does not tip, then lift it straight up off the table."
+ },
+ {
+  "name": "can_tomato_sauce",
+  "group": "grasping",
+  "title": "Tomato sauce can",
+  "strategy": "Approach the standing can from the side and take its cylindrical wall near mid-height in a three-finger precision pinch, then lift it cleanly off the table."
+ },
+ {
+  "name": "carton_milk",
+  "group": "grasping",
+  "title": "Milk carton",
+  "strategy": "Approach the standing milk carton from the side and take it across its narrow opposite faces near mid-height in a wide pinch so it stays upright, then lift it off the table."
+ },
+ {
+  "name": "food_waffles",
+  "group": "grasping",
+  "title": "Waffle box",
+  "strategy": "Approach the flat box from above and take it across its narrow width near the middle in a three-finger precision pinch, then lift it clear of the table."
+ },
+ {
+  "name": "bowl",
+  "group": "grasping",
+  "title": "Bowl",
+  "strategy": "Approach the standing bowl from above and take its wall in a rim pinch so the fingers resist the off-center weight of the bowl and keep it level, then lift it clear of the table."
+ },
+ {
+  "name": "dino_toy",
+  "group": "grasping",
+  "title": "Toy dinosaur",
+  "strategy": "Approach the standing dinosaur toy from above and take it across its torso near the center of mass in a three-finger precision pinch, then lift it clear of the table."
+ },
+ {
+  "name": "whiteboard_marker",
+  "group": "grasping",
+  "title": "Whiteboard marker",
+  "strategy": "Approach the flat marker from above and take the middle of its shaft in a two-finger precision pinch, then lift it clear of the table."
+ },
+ {
+  "name": "dumbbell_5lb",
+  "group": "grasping",
+  "title": "Dumbbell",
+  "strategy": "Approach the heavy dumbbell from above across its elevated center handle between the two heavy end plates, wrap the four fingers closely underneath one side of the narrow bar opposing the thumb on the opposite side, and lift it smoothly off the table."
+ },
+ {
+  "name": "spoon_wooden",
+  "group": "grasping",
+  "title": "Wooden spoon",
+  "strategy": "Pick the flat wooden spoon up by its handle: start with a precision pinch to raise the handle slightly off the table, then transition into a power grasp around the handle before lifting the spoon clear."
+ },
+ {
+  "name": "plate_bamboo",
+  "group": "grasping",
+  "title": "Bamboo plate",
+  "strategy": "Pick the flat plate up by approaching its rim from the side with the palm facing inward toward the plate (avoiding a full palm-up wrist flip): start with a precision pinch using the thumb on top of the rim and the index finger curled underneath to tilt the near edge off the table while the opposite rim rests on the table, bring the remaining supporting fingers underneath against the thumb on top into a firm rim pinch, and lift the plate straight up."
+ },
+ {
+  "name": "coffee_pot",
+  "group": "grasping",
+  "title": "Coffee pot",
+  "strategy": "Approach the coffee pot on its handle side and wrap a hook grasp around the handle without grasping the body: curl the upper fingers through the handle opening against the inner bar, brace the outside or side of the handle with the palm or finger base while pressing the thumb down on top of the handle to form a torque-resisting couple against the heavy hanging body, then lift the pot straight up clear of the table."
+ },
+ {
+  "name": "knife_edge_down",
+  "group": "tool_use",
+  "title": "Knife edge down",
+  "strategy": "Grasp the flat knife's handle on the table by pinching across its sides, then wrap the palm on top with all four fingers along the edge side into a full power grasp and lift it straight up. Once lifted, curl the fingers underneath to cradle the handle against the palm and rotate the handle a quarter turn in-hand so the cutting edge faces down while keeping the wrist roughly palm-down."
+ },
+ {
+  "name": "spatula_turn",
+  "group": "tool_use",
+  "title": "Spatula turned over",
+  "strategy": "Grasp the flat spatula's handle on the table by pinching across its sides, then wrap the palm on top with all four fingers along the far side into a full power grasp and lift it straight up clear of the table. Once lifted, curl the fingers underneath to cradle the handle against the palm, then rotate the handle half a turn in-hand in stages while keeping the wrist roughly palm-down so the spatula ends level and face-down."
+ },
+ {
+  "name": "drill_point",
+  "group": "tool_use",
+  "title": "Drill pointing forward",
+  "strategy": "Grasp the drill's main grip from above just below the trigger (clear of the bulky battery base) while it lies on the table, using a wide pinch across the grip (four fingers along the front, thumb opposing on the back) and lift it straight up clear of the table. Once in the air, deepen the wrap by curling the fingers slightly underneath the handle against the opposing thumb (or into a full power grasp with the palm on top if needed), then turn the wrist a quarter turn to stand the drill upright with the bit level and the grip pointing down."
+ },
+ {
+  "name": "screwdriver_screw",
+  "group": "tool_use",
+  "title": "Screwdriver driving a bolt",
+  "strategy": "Approach the upright screwdriver from above with the palm facing down, take the upper handle in a tripod grasp, and drive it clockwise with a human-like ratcheting motion: twist, release to reset the wrist while the bolt holds the shaft, and repeat until the turn is complete."
+ }
+]

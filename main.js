@@ -42,3 +42,27 @@ tabs.forEach((tab) =>
     }),
   ),
 );
+
+// The method one step at a time, under all of its headlines.
+const stages = [...document.querySelectorAll("#walkthrough > li")];
+const stepper = document.getElementById("stepper");
+const show = (k) =>
+  stages.forEach((stage, i) => {
+    stage.hidden = i !== k;
+    stepper.children[i].ariaPressed = i === k;
+  });
+stages.forEach((stage, k) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.innerHTML = `<b>${k + 1}</b><span>${stage.querySelector("h3").textContent}</span>`;
+  button.addEventListener("click", () => show(k));
+  stepper.append(button);
+  if (k === stages.length - 1) return;
+  const next = document.createElement("button");
+  next.type = "button";
+  next.className = "next";
+  next.textContent = "Next step";
+  next.addEventListener("click", () => show(k + 1));
+  stage.querySelector(".words").append(next);
+});
+show(0);
