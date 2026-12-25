@@ -8,7 +8,7 @@ document.querySelectorAll("video[data-src]").forEach((video) => {
 
 // Stagger the entrance of siblings that reveal together.
 document.querySelectorAll(".grid, .bento").forEach((grid) =>
-  [...grid.children].forEach((child, i) => child.style.setProperty("--i", i % 3)),
+  [...grid.children].forEach((child, i) => child.style.setProperty("--i", i % 2)),
 );
 document.querySelectorAll(".hero .reveal").forEach((el, i) => el.style.setProperty("--i", i));
 
@@ -23,7 +23,7 @@ const reveal = new IntersectionObserver(
 );
 document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
 
-// A video plays only while it is on screen.
+// A video plays only while it is on screen (the stepped ones are played by process.js).
 const playback = new IntersectionObserver(
   (entries) =>
     entries.forEach((entry) =>
@@ -31,5 +31,14 @@ const playback = new IntersectionObserver(
     ),
   { threshold: 0.4 },
 );
-document.querySelectorAll("video").forEach((video) => playback.observe(video));
+document.querySelectorAll("video:not(.stepped)").forEach((video) => playback.observe(video));
 
+const tabs = document.querySelectorAll(".tabs button");
+tabs.forEach((tab) =>
+  tab.addEventListener("click", () =>
+    tabs.forEach((other) => {
+      other.ariaPressed = other === tab;
+      document.getElementById(other.dataset.panel).hidden = other !== tab;
+    }),
+  ),
+);

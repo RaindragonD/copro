@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
+  <script src="process.js" defer></script>
 </head>
 <body>
   <header class="hero">
@@ -25,29 +26,48 @@
   </header>
 
   <main>
-    <section id="highlights">
-      <h2 class="reveal">Highlights</h2>
+    <section id="manipulation">
+      <h2 class="reveal">Tool use and in-hand manipulation</h2>
       <p class="lead reveal">On the real hand. Sped-up stretches are marked in the corner.</p>
-      <div class="feature">
-        <figure class="card wide reveal">
+      <div class="tabs" role="group" aria-label="Task">
+        <button type="button" data-panel="hammer" aria-pressed="true">Hammering</button>
+        <button type="button" data-panel="screw" aria-pressed="false">Driving a screw</button>
+        <button type="button" data-panel="marker" aria-pressed="false">Marker spinning</button>
+      </div>
+      <div class="panel" id="hammer">
+        <figure class="card">
           <div class="frame"><video data-src="videos/highlights/hammer" muted loop playsinline controls preload="metadata"></video></div>
-          <figcaption>Hammering, eight trials</figcaption>
+          <figcaption>The policy on the real hand, eight trials</figcaption>
         </figure>
-        <figure class="card reveal">
-          <div class="frame"><video data-src="videos/highlights/marker" muted loop playsinline controls preload="metadata"></video></div>
-          <figcaption>Marker spinning, one minute</figcaption>
-        </figure>
-        <figure class="card reveal">
+        <nav class="stages" aria-label="Hammering, stage by stage">
+          <a href="#hammer-process">Contact process</a>
+          <a href="#hammer-plan">Planned motion</a>
+          <a href="#hammer-policy">Simulated policy</a>
+        </nav>
+      </div>
+      <div class="panel" id="screw" hidden>
+        <figure class="card">
           <div class="frame"><video data-src="videos/highlights/screw" muted loop playsinline controls preload="metadata"></video></div>
-          <figcaption>Driving a screw</figcaption>
+          <figcaption>On the real hand</figcaption>
         </figure>
+      </div>
+      <div class="panel" id="marker" hidden>
+        <figure class="card">
+          <div class="frame"><video data-src="videos/highlights/marker" muted loop playsinline controls preload="metadata"></video></div>
+          <figcaption>The policy on the real hand, one minute</figcaption>
+        </figure>
+        <nav class="stages" aria-label="Marker spinning, stage by stage">
+          <a href="#marker-process">Contact process</a>
+          <a href="#marker-plan">Planned motion</a>
+          <a href="#marker-policy">Simulated policy</a>
+        </nav>
       </div>
     </section>
 
     <section id="grasping">
       <h2 class="reveal">Functional grasping</h2>
       <p class="lead reveal">Each object is picked up the way it is used.</p>
-      <div class="grid three">
+      <div class="grid two">
         <figure class="card reveal">
           <div class="frame"><video data-src="videos/grasping/mug" muted loop playsinline controls preload="metadata"></video></div>
           <figcaption>Mug</figcaption>
@@ -71,6 +91,53 @@
       </div>
     </section>
   </main>
+
+  <dialog data-task="hammer" aria-label="Hammering, stage by stage">
+    <div class="sheet">
+      <button type="button" class="close" aria-label="Close">&times;</button>
+      <nav class="stages" aria-label="Hammering, stage by stage">
+        <a href="#hammer-process">Contact process</a>
+        <a href="#hammer-plan">Planned motion</a>
+        <a href="#hammer-policy">Simulated policy</a>
+      </nav>
+      <figure class="card process">
+        <div class="frame stage"><video class="stepped" data-stepped="videos/process/hammer-process" muted playsinline></video></div>
+        <figcaption>Contact process, written by the agent</figcaption>
+      </figure>
+      <figure class="card plan">
+        <div class="frame stage"><video class="stepped" data-stepped="videos/process/hammer-plan" muted playsinline></video></div>
+        <figcaption>Motion planned in simulation</figcaption>
+      </figure>
+      <figure class="card policy">
+        <div class="frame"><video data-src="videos/process/hammer-policy" muted loop playsinline controls preload="none"></video></div>
+        <figcaption>The policy in simulation, without a block</figcaption>
+      </figure>
+      <div class="steps"></div>
+    </div>
+  </dialog>
+  <dialog data-task="marker" aria-label="Marker spinning, stage by stage">
+    <div class="sheet">
+      <button type="button" class="close" aria-label="Close">&times;</button>
+      <nav class="stages" aria-label="Marker spinning, stage by stage">
+        <a href="#marker-process">Contact process</a>
+        <a href="#marker-plan">Planned motion</a>
+        <a href="#marker-policy">Simulated policy</a>
+      </nav>
+      <figure class="card process">
+        <div class="frame stage"><video class="stepped" data-stepped="videos/process/marker-process" muted playsinline></video></div>
+        <figcaption>Contact process, written by the agent</figcaption>
+      </figure>
+      <figure class="card plan">
+        <div class="frame stage"><video class="stepped" data-stepped="videos/process/marker-plan" muted playsinline></video></div>
+        <figcaption>Motion planned in simulation</figcaption>
+      </figure>
+      <figure class="card policy">
+        <div class="frame"><video data-src="videos/process/marker-policy" muted loop playsinline controls preload="none"></video></div>
+        <figcaption>The policy in simulation</figcaption>
+      </figure>
+      <div class="steps"></div>
+    </div>
+  </dialog>
 
   <footer>
     <p>CoPro &middot; 2026</p>

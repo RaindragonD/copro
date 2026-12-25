@@ -91,15 +91,12 @@ h2::after {
 
 /* Cards */
 .grid { display: grid; gap: 28px; }
-.grid.three { grid-template-columns: repeat(6, 1fr); }
-.grid.three > * { grid-column: span 2; }
-/* A short last row is centred. */
-.grid.three > :nth-child(3n + 1):nth-last-child(2) { grid-column: 2 / span 2; }
-@media (max-width: 900px) {
-  .grid.three { grid-template-columns: repeat(2, 1fr); }
-  .grid.three > *, .grid.three > :nth-child(3n + 1):nth-last-child(2) { grid-column: auto; }
+@media (min-width: 621px) {
+  .grid.two { grid-template-columns: repeat(4, 1fr); width: 80%; margin: 0 auto; }
+  .grid.two > * { grid-column: span 2; }
+  /* A last one on its own is centred. */
+  .grid.two > :last-child:nth-child(odd) { grid-column: 2 / span 2; }
 }
-@media (max-width: 620px) { .grid.three { grid-template-columns: 1fr; } }
 
 .card { margin: 0; }
 .card figcaption {
@@ -113,14 +110,224 @@ h2::after {
 }
 .frame > video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 
-/* Highlights: the hammer across the top; the square marker and the wide screw below it at
-   one height (columns 1 : 16/9). */
-.feature { display: grid; grid-template-columns: 1fr 1.778fr; gap: 28px; }
-.feature .wide { grid-column: 1 / -1; }
-.feature .frame > video { aspect-ratio: auto; }
-@media (max-width: 620px) { .feature { grid-template-columns: 1fr; } }
+.grid.two .frame > video { aspect-ratio: 4 / 3; }
 
-.grid.three .frame > video { aspect-ratio: 4 / 3; }
+/* A tab per task: its video, and links to the stages behind its policy. */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.tabs button {
+  padding: 8px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: 500 15px/1.4 "Inter", sans-serif;
+  cursor: pointer;
+}
+.tabs button:hover { border-color: var(--p292); background: var(--p292-light); color: var(--p292-dark); }
+.tabs button[aria-pressed="true"] { border-color: var(--p292-dark); background: var(--p292-dark); color: #fff; }
+/* Three quarters of the column, and the square marker as tall as the others. */
+.panel { width: 75%; margin: 0 auto; }
+#marker { width: 42.2%; }
+#marker video { aspect-ratio: 1; }
+@media (max-width: 620px) { .panel, #marker { width: 100%; } }
+
+/* The three stages as one bar, each pointing to the next, from the light tint to p292. */
+.stages {
+  display: flex;
+  margin-top: 14px;
+  border-radius: 10px;
+  overflow: hidden;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.stages a {
+  position: relative;
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  padding: 11px 6px 11px 12px;
+  background: var(--p292-light);
+  color: #1d3a4f;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.stages a:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: -7px;
+  width: 14px;
+  height: 14px;
+  border: solid #fff;
+  border-width: 2px 2px 0 0;
+  background: inherit;
+  transform: translateY(-50%) rotate(45deg);
+}
+.stages a:not(:last-child) { border-right: 2px solid #fff; }
+.stages a:nth-child(2) { background: #aed6f2; }
+.stages a:nth-child(3) { background: var(--p292); }
+.stages a:is(:hover, [aria-current="true"]) { background: var(--p292-dark); color: #fff; }
+.stages a:focus-visible { outline: 2px solid var(--p292); outline-offset: -3px; border-radius: 10px; }
+
+/* A stage, opened over the page: sized so that the video and the bar fit the screen. */
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  width: min(1000px, 100vw - 24px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  color: var(--text);
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+.sheet { position: relative; padding: 24px 28px; }
+.sheet .stages { max-width: 480px; margin: 0 48px 16px 0; }
+.sheet .card { width: min(100%, (100dvh - 450px) * 880 / 760); min-width: 260px; margin: 0 auto; }
+.sheet figcaption { margin-bottom: 14px; text-align: center; }
+.sheet .frame > video { aspect-ratio: 880 / 760; }
+.sheet .policy { width: min(100%, (100dvh - 200px) * 880 / 760); }
+dialog[data-stage="process"] :is(.plan, .policy),
+dialog[data-stage="plan"] :is(.process, .policy),
+dialog[data-stage="policy"] :is(.process, .plan, .steps) { display: none; }
+.close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 400 28px/1 "Inter", sans-serif;
+  cursor: pointer;
+}
+.close:hover { color: var(--text); }
+@media (max-width: 620px) { .sheet { padding: 18px 16px; } }
+
+/* Contact labels over the videos, placed by process.js. */
+.stage { position: relative; }
+.stage .contact {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+  pointer-events: none;
+}
+.stage .contact.followed {
+  padding: 4px 9px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: var(--state);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.3);
+  font-size: 13px;
+  z-index: 1;
+}
+[data-state="1"] { --state: var(--kept); }
+[data-state="2"] { --state: var(--made); }
+
+/* The step bar: onset a ring, equilibrium a dot, the goal a ringed dot, as in the paper. */
+.steps { --kept: #4a9fd8; --made: #2f9560; }
+.hint { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+.stage { --kept: #4a9fd8; --made: #2f9560; }
+.bar { position: relative; display: flex; touch-action: pan-y; cursor: pointer; user-select: none; }
+.bar .line, .bar .done { position: absolute; top: 15px; height: 4px; border-radius: 2px; background: var(--rule); }
+.bar .done { background: var(--p292); }
+.bar .head {
+  position: absolute;
+  top: 17px;
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--p292-dark);
+  transform: translate(-50%, -50%);
+}
+.step {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 34px 2px 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.step::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border: 4px solid #a3adb5;
+  border-radius: 50%;
+  background: #a3adb5;
+  transform: translate(-50%, -50%);
+}
+.step.passed { color: var(--text); }
+.step.passed::before { border-color: var(--p292-dark); background: var(--p292-dark); }
+.step.onset::before { background: #fff; }
+.step:last-of-type::before { outline: 2px solid #a3adb5; outline-offset: 3px; }
+.step.passed:last-of-type::before { outline-color: var(--p292-dark); }
+.step.current { font-weight: 600; }
+.step:focus-visible, .steps button:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--p292); outline-offset: 2px; border-radius: 8px; }
+.chips { display: flex; justify-content: center; gap: 3px; margin-top: 8px; }
+.chips i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--state, none);
+  box-shadow: inset 0 0 0 1.5px var(--state, var(--rule));
+  color: #fff;
+  font: 600 10px/18px "Inter", sans-serif;
+  opacity: 0.35;
+}
+.passed .chips i { opacity: 1; }
+.told { display: flex; align-items: center; gap: 14px; min-height: 52px; margin-top: 12px; }
+.told p { margin: 0; line-height: 1.4; }
+.play {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.play svg { display: block; margin: auto; fill: var(--p292-dark); }
+.fingers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.fingers button {
+  padding: 4px 14px;
+  border: 1.5px solid var(--state, var(--rule));
+  border-radius: 999px;
+  background: var(--state, none);
+  color: var(--muted);
+  font: 500 14px/1.4 "Inter", sans-serif;
+  cursor: pointer;
+}
+.fingers button[data-state="1"], .fingers button[data-state="2"] { color: #fff; }
+.fingers button.followed { box-shadow: 0 0 0 3px var(--p292-light), 0 0 0 4.5px var(--p292-dark); }
+.key { margin-left: auto; color: var(--muted); font-size: 14px; }
+.key b { display: inline-block; width: 10px; height: 10px; margin: 0 6px 0 14px; border-radius: 50%; background: var(--state); }
+@media (max-width: 1000px) {
+  .step { font-size: 12px; }
+  .chips { display: none; }
+  .key { width: 100%; margin: 4px 0 0; }
+  .key b:first-child { margin-left: 0; }
+}
+/* Room for the longest text, so that the fingers under it stay in place. */
+@media (max-width: 620px) {
+  .told { min-height: 76px; }
+  .stage .contact { font-size: 9px; }
+}
 
 footer {
   padding: 48px 24px;
