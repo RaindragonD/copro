@@ -23,7 +23,7 @@ videos/tasks/<task>{.av1,}.mp4, .jpg  each simulated task's solved plan, and its
 videos/tasks/tasks.json            their groups, names and strategies
 ```
 
-`index.html` asks for the style and the scripts by version (`?v=3`): raise it when one changes, so
+`index.html` asks for the style and the scripts by version (`?v=4`): raise it when one changes, so
 that no browser shows the new page with an old script it has kept.
 
 Each video is AV1 (`.av1.mp4`), served where the browser decodes it, and H.264 (`.mp4`)
