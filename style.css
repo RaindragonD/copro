@@ -64,7 +64,7 @@ body {
 h1 {
   margin: 0;
   color: var(--p292-strong);
-  font-size: clamp(40px, 11.5vw, 120px);
+  font-size: clamp(40px, min(11.5vw, 15svh), 120px);
   line-height: 1.05;
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -100,7 +100,7 @@ h1 {
 .button[aria-disabled="true"] { opacity: 0.35; pointer-events: none; }
 
 /* Sections: one centred statement each, then what shows it. */
-html { scroll-behavior: smooth; scroll-padding-top: 28px; } /* a section's heading stops below the menu */
+html { scroll-behavior: smooth; scroll-padding-top: 40px; } /* a section's heading stops below the menu */
 main section { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
 h2 {
   max-width: 900px;
@@ -147,18 +147,24 @@ blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--p292); 
 .stepper button:hover { color: var(--p292-dark); }
 .stepper button[aria-pressed="true"] { color: var(--text); }
 .stepper button[aria-pressed="true"] b { background: var(--p292-strong); color: #fff; }
-.walkthrough { max-width: 960px; margin: 0 auto; padding: 0; list-style: none; }
-.walkthrough > li { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; min-height: 420px; }
+.walk { position: relative; max-width: 960px; margin: 0 auto; }
+.walkthrough { margin: 0; padding: 0; list-style: none; }
+.walkthrough > li { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; min-height: 400px; }
 .walkthrough > li[hidden] { display: none; }
 .walkthrough h3 { display: none; } /* the picked headline */
-.next { margin-top: 18px; padding: 6px 16px; border: 1px solid var(--p292); border-radius: 999px; background: none; color: var(--p292-dark); font: 500 14px/1.4 "Inter", sans-serif; cursor: pointer; }
+/* In the middle of the words' column, at the same place for every step. */
+.next { position: absolute; bottom: 56px; left: calc(25% - 9px); translate: -50% 0; padding: 7px 20px; border: 1px solid var(--p292); border-radius: 999px; background: none; color: var(--p292-dark); font: 500 14px/1.4 "Inter", sans-serif; cursor: pointer; }
 .next:hover { background: var(--p292-light); }
+.next.done { visibility: hidden; }
+.words { padding-bottom: 96px; }
 .words > p { margin: 10px 0 0; color: var(--muted); text-wrap: pretty; }
 .words blockquote { margin-top: 14px; }
 .words .out { margin-top: 16px; color: var(--text); font-weight: 600; font-size: 15px; }
 .out span { color: var(--muted); font-weight: 400; }
 .out span::before { content: "→"; margin: 0 8px; }
-.out a { color: var(--p292-strong); }
+.more { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 16px; border-radius: 10px; background: var(--p292-light); color: #1d3a4f; font-weight: 500; font-size: 14px; line-height: 1.4; text-decoration: none; transition: background 0.2s var(--ease); }
+.more::before { content: ""; border-left: 8px solid var(--p292-strong); border-block: 5px solid transparent; } /* play */
+.more:hover { background: #cfe6f7; }
 .walkthrough video, .walkthrough > li > img { display: block; width: 100%; height: auto; aspect-ratio: 880 / 760; }
 .walkthrough > li > img { aspect-ratio: 880 / 500; object-fit: cover; object-position: bottom; }
 
@@ -175,11 +181,13 @@ blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--p292); 
   .stepper span { position: absolute; clip-path: inset(50%); } /* the picked headline is in the step */
   .walkthrough > li { grid-template-columns: 1fr; gap: 12px; align-content: start; }
   .walkthrough h3 { display: block; }
+  .words { padding-bottom: 0; }
+  .next { position: static; display: block; margin: 20px auto 0; translate: none; }
   .walkthrough > li > :last-child { order: -1; } /* the picture, then its words */
 }
 
 /* The simulated tasks: one player over a wall of pictures, all on one screen. */
-#tasks { min-height: calc(100svh - 176px); } /* with the footer, so that the menu can bring it to the top */
+#tasks { min-height: calc(100svh - 188px); } /* with the footer, so that the menu can bring it to the top */
 .player { display: grid; grid-template-columns: 3fr 2fr; gap: 36px; align-items: center; max-width: 780px; margin: 0 auto 16px; }
 .player video { display: block; width: 100%; aspect-ratio: 704 / 608; }
 #player-group { margin: 4px 0 16px; color: var(--group); font-weight: 500; font-size: 15px; }

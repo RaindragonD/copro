@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=17">
-  <script src="main.js?v=17" defer></script>
-  <script src="process.js?v=17" defer></script>
-  <script src="tasks.js?v=17" defer></script>
+  <link rel="stylesheet" href="style.css?v=24">
+  <script src="main.js?v=24" defer></script>
+  <script src="process.js?v=24" defer></script>
+  <script src="tasks.js?v=24" defer></script>
 </head>
 <body>
   <nav class="menu" aria-label="Sections">
@@ -93,54 +93,57 @@
       <h3 class="part reveal">The agent chooses the contacts. <em>Planning and learning</em> move the hand.</h3>
       <p class="lead reveal">A coding agent can reason about what holds an object. It cannot yet command the 22 joints of a hand.</p>
       <div class="stepper" id="stepper" role="group" aria-label="Step of the method"></div>
-      <ol class="walkthrough" id="walkthrough">
-        <li>
-          <div class="words">
-            <h3>Say what to do.</h3>
-            <p>A task is an objective and a strategy, in everyday words.</p>
-            <blockquote>Touch the handle, well behind the centre of mass, with the index and the thumb, then pinch it and tilt it up, the head resting on the floor&nbsp;…</blockquote>
-            <p class="out">Objective<span>lifted, striking face down, held still</span></p>
-          </div>
-          <img src="videos/process/hammer-start.jpg" width="880" height="760" loading="lazy" alt="A hammer lying on its side">
-        </li>
-        <li>
-          <div class="words">
-            <h3>The agent writes a contact process.</h3>
-            <p>It lists the equilibria to pass through, and at each one which parts of the hand touch the object, where, and why.</p>
-            <p class="out">Contact process<span><a href="#hammer-process">explore it step by step</a></span></p>
-          </div>
-          <video data-src="videos/process/hammer-process" poster="videos/process/hammer-start.jpg" muted loop playsinline preload="none" aria-label="The contacts of each step appear as pins on the hammer"></video>
-        </li>
-        <li>
-          <div class="words">
-            <h3>The planner finds the motion.</h3>
-            <p>At each equilibrium it finds a hand posture and the finger forces that hold the object, and tests them in simulation. Then it plans the motion from one to the next.</p>
-            <p class="out">Planned motion<span><a href="#hammer-plan">explore it step by step</a></span></p>
-          </div>
-          <video data-src="videos/process/hammer-plan" poster="videos/process/hammer-reach.jpg" muted loop playsinline preload="none" aria-label="The hand carries out the planned motion"></video>
-        </li>
-        <li>
-          <div class="words">
-            <h3>If a step fails, the agent hears why.</h3>
-            <p>It changes the contacts and tries again. This is from the hammer’s log.</p>
-            <p class="out">Feedback<span>revised contact process</span></p>
-          </div>
-          <ol class="log">
-            <li class="bad"><b>Rejected</b><span>At <i>reach</i>, the index is 4&nbsp;mm from its point and the thumb 2.2&nbsp;mm.</span></li>
-            <li><b>Cause</b><span>The middle finger, 19&nbsp;mm behind the index, crowds the pinch.</span></li>
-            <li><b>Change</b><span>Move the middle, ring and little fingers back along the handle, and slide the index lower.</span></li>
-            <li class="good"><b>Passed</b><span>Every finger reaches its point.</span></li>
-          </ol>
-        </li>
-        <li>
-          <div class="words">
-            <h3>Learning closes the loop.</h3>
-            <p>Reinforcement learning trains a policy that corrects the planned motion as it runs, under randomized dynamics and random pushes. That policy runs on the real hand.</p>
-            <p class="out">Policy<span><a href="#manipulation">see it on the real hand</a></span></p>
-          </div>
-          <video data-src="videos/process/hammer-policy" poster="videos/process/hammer-face-down.jpg" muted loop playsinline preload="none" aria-label="The policy picks the hammer up and swings it in simulation"></video>
-        </li>
-      </ol>
+      <div class="walk">
+        <ol class="walkthrough" id="walkthrough">
+          <li>
+            <div class="words">
+              <h3>Say what to do.</h3>
+              <p>A task is an objective and a strategy, in everyday words.</p>
+              <blockquote>Touch the handle, well behind the centre of mass, with the index and the thumb, then pinch it and tilt it up, the head resting on the floor&nbsp;…</blockquote>
+              <p class="out">Objective<span>lifted, striking face down, held still</span></p>
+            </div>
+            <img src="videos/process/hammer-start.jpg" width="880" height="760" loading="lazy" alt="A hammer lying on its side">
+          </li>
+          <li>
+            <div class="words">
+              <h3>The agent writes a contact process.</h3>
+              <p>It lists the equilibria to pass through, and at each one which parts of the hand touch the object, where, and why.</p>
+              <a class="more" href="#hammer-process">Explore the contact process</a>
+            </div>
+            <video data-src="videos/process/hammer-process" poster="videos/process/hammer-start.jpg" muted loop playsinline preload="none" aria-label="The contacts of each step appear as pins on the hammer"></video>
+          </li>
+          <li>
+            <div class="words">
+              <h3>The planner finds the motion.</h3>
+              <p>At each equilibrium it finds a hand posture and the finger forces that hold the object, and tests them in simulation. Then it plans the motion from one to the next.</p>
+              <a class="more" href="#hammer-plan">Explore the planned motion</a>
+            </div>
+            <video data-src="videos/process/hammer-plan" poster="videos/process/hammer-reach.jpg" muted loop playsinline preload="none" aria-label="The hand carries out the planned motion"></video>
+          </li>
+          <li>
+            <div class="words">
+              <h3>If a step fails, the agent hears why.</h3>
+              <p>It changes the contacts and tries again. This is from the hammer’s log.</p>
+              <p class="out">Feedback<span>revised contact process</span></p>
+            </div>
+            <ol class="log">
+              <li class="bad"><b>Rejected</b><span>At <i>reach</i>, the index is 4&nbsp;mm from its point and the thumb 2.2&nbsp;mm.</span></li>
+              <li><b>Cause</b><span>The middle finger, 19&nbsp;mm behind the index, crowds the pinch.</span></li>
+              <li><b>Change</b><span>Move the middle, ring and little fingers back along the handle, and slide the index lower.</span></li>
+              <li class="good"><b>Passed</b><span>Every finger reaches its point.</span></li>
+            </ol>
+          </li>
+          <li>
+            <div class="words">
+              <h3>Learning closes the loop.</h3>
+              <p>Reinforcement learning trains a policy that corrects the planned motion as it runs, under randomized dynamics and random pushes. That policy runs on the real hand.</p>
+              <a class="more" href="#manipulation">See it on the real hand</a>
+            </div>
+            <video data-src="videos/process/hammer-policy" poster="videos/process/hammer-face-down.jpg" muted loop playsinline preload="none" aria-label="The policy picks the hammer up and swings it in simulation"></video>
+          </li>
+        </ol>
+        <button type="button" class="next" id="next">Next step</button>
+      </div>
     </section>
 
     <section id="grasping">
