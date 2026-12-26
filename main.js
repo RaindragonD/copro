@@ -7,8 +7,8 @@ document.querySelectorAll("video[data-src]").forEach((video) => {
 });
 
 // Stagger the entrance of siblings that reveal together.
-document.querySelectorAll(".grid, .bento").forEach((grid) =>
-  [...grid.children].forEach((child, i) => child.style.setProperty("--i", i % 2)),
+document.querySelectorAll(".grid").forEach((grid) =>
+  [...grid.children].forEach((child, i) => child.style.setProperty("--i", i % 3)),
 );
 document.querySelectorAll(".hero .reveal").forEach((el, i) => el.style.setProperty("--i", i));
 
@@ -42,6 +42,16 @@ tabs.forEach((tab) =>
     }),
   ),
 );
+
+// The menu marks the section near the top of the screen, a fifth down.
+const place = new IntersectionObserver(
+  (entries) =>
+    entries.forEach(({ target, isIntersecting }) => {
+      document.querySelector(`.menu [href="#${target.id}"]`).ariaCurrent = isIntersecting;
+    }),
+  { rootMargin: "-20% 0px -80% 0px" },
+);
+document.querySelectorAll("main section").forEach((section) => place.observe(section));
 
 // The method one step at a time, under all of its headlines.
 const stages = [...document.querySelectorAll("#walkthrough > li")];

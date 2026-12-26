@@ -3,10 +3,12 @@
 The project page, a plain static site served by GitHub Pages from the root of `main`.
 
 ```text
-index.html                         the page: real tool use and in-hand manipulation, the idea, the method in five
-                                   steps on the hammer, real functional grasping, the simulated tasks
+index.html                         the page: real tool use and in-hand manipulation, the contact process and
+                                   the method in five steps on the hammer, real functional grasping, the simulated tasks
 style.css                          layout, the paper's p292 palette, animation
-main.js                            AV1 or H.264 sources, scroll reveal, in-view playback, tabs, the method's steps
+icons.svg, mit.svg                 the real tasks' icons (Phosphor, and two of ours); MIT's logo, from web.mit.edu
+main.js                            AV1 or H.264 sources, scroll reveal, in-view playback, tabs, the
+                                   floating menu, the method's steps
 process.js                         the stages behind a policy, opened by their links: step bar and contact labels
 tasks.js                           the wall of simulated tasks and its player
 scripts/encode.sh [part]           cuts and encodes videos/ (or those whose path has part)
@@ -23,7 +25,7 @@ videos/tasks/<task>{.av1,}.mp4, .jpg  each simulated task's solved plan, and its
 videos/tasks/tasks.json            their groups, names and strategies
 ```
 
-`index.html` asks for the style and the scripts by version (`?v=4`): raise it when one changes, so
+`index.html` asks for the style and the scripts by version (`?v=17`): raise it when one changes, so
 that no browser shows the new page with an old script it has kept.
 
 Each video is AV1 (`.av1.mp4`), served where the browser decodes it, and H.264 (`.mp4`)

@@ -3,38 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>From Physical Reasoning to Motor Control: Dexterous Policies as Contact Processes with Coding Agents</title>
+  <title>Contact Process: Dexterous Manipulation with Coding Agents</title>
   <meta name="description" content="A coding agent chooses the contacts of a dexterous task; planning and reinforcement learning turn them into a policy for a robot hand, without demonstrations.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="main.js?v=4" defer></script>
-  <script src="process.js?v=4" defer></script>
-  <script src="tasks.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=17">
+  <script src="main.js?v=17" defer></script>
+  <script src="process.js?v=17" defer></script>
+  <script src="tasks.js?v=17" defer></script>
 </head>
 <body>
+  <nav class="menu" aria-label="Sections">
+    <a href="#manipulation">Tool use<span class="wide"> &amp; in-hand</span></a>
+    <a href="#process">Contact process</a>
+    <a href="#grasping">Grasping</a>
+    <a href="#tasks">Simulation</a>
+  </nav>
+
   <header class="hero">
-    <h1 class="reveal">From Physical Reasoning to Motor Control</h1>
-    <p class="subtitle reveal">Dexterous Policies as Contact Processes with Coding Agents</p>
-    <p class="authors reveal">Anonymous Authors</p>
+    <h1 class="reveal">Contact Process</h1>
+    <p class="subtitle reveal">Dexterous Manipulation with Coding Agents</p>
+    <ul class="authors reveal">
+      <li><a href="https://yulongli42.github.io">Yulong Li</a></li>
+      <li><a href="https://brandonvu.super.site/">Brandon Vu</a></li>
+      <li><a href="https://people.csail.mit.edu/lpk/">Leslie Pack Kaelbling</a></li>
+      <li><a href="https://people.csail.mit.edu/tlp/">Tomás Lozano-Pérez</a></li>
+    </ul>
+    <img class="mit reveal" src="mit.svg" width="867" height="200" alt="Massachusetts Institute of Technology">
     <nav class="links reveal">
       <a class="button" aria-disabled="true">Paper</a>
       <a class="button" aria-disabled="true">arXiv</a>
       <a class="button" aria-disabled="true">Code</a>
     </nav>
+    <p class="definition reveal">Say how a person would do it. Get a policy for a robot hand, <strong>without demonstrations.</strong></p>
   </header>
 
   <main>
-    <p class="definition reveal">Say how a person would do it. Get a policy for a robot hand, <strong>without demonstrations.</strong></p>
-
     <section id="manipulation">
       <h2 class="reveal">Tool use and <span class="whole">in-hand</span> manipulation</h2>
       <p class="lead reveal">On the real hand. Sped-up stretches are marked in the corner.</p>
       <div class="tabs" role="group" aria-label="Task">
-        <button type="button" data-panel="hammer" aria-pressed="true">Hammering</button>
-        <button type="button" data-panel="screw" aria-pressed="false">Driving a screw</button>
-        <button type="button" data-panel="marker" aria-pressed="false">Marker spinning</button>
+        <button type="button" class="tool_use" data-panel="hammer" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="icons.svg#hammer"/></svg>Hammering</button>
+        <button type="button" class="tool_use" data-panel="screw" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#screwdriver"/></svg>Driving a screw</button>
+        <button type="button" class="in_hand" data-panel="marker" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#marker"/></svg>Marker spinning</button>
       </div>
       <div class="panel" id="hammer">
         <figure class="card">
@@ -66,8 +78,8 @@
       </div>
     </section>
 
-    <section id="idea">
-      <h2 class="reveal">Dexterity is built from <em>moments of rest.</em></h2>
+    <section id="process">
+      <h2 class="reveal">A contact process is a sequence of <em>moments of rest.</em></h2>
       <p class="lead reveal">To pick up a hammer, we tip it, bring the fingers under, and close the grip. At each pause, the contacts hold the hammer in a stable force equilibrium.</p>
       <ol class="rests reveal">
         <li><img src="videos/process/hammer-tilt.jpg" width="440" height="380" loading="lazy" alt="The hand holding the hammer at rest: tilt">tilt</li>
@@ -77,10 +89,8 @@
         <li><img src="videos/process/hammer-power.jpg" width="440" height="380" loading="lazy" alt="The hand holding the hammer at rest: power grip">power grip</li>
         <li><img src="videos/process/hammer-face-down.jpg" width="440" height="380" loading="lazy" alt="The hand holding the hammer at rest: face down">face down</li>
       </ol>
-    </section>
 
-    <section id="method">
-      <h2 class="reveal">The agent chooses the contacts. <em>Planning and practice</em> move the hand.</h2>
+      <h3 class="part reveal">The agent chooses the contacts. <em>Planning and learning</em> move the hand.</h3>
       <p class="lead reveal">A coding agent can reason about what holds an object. It cannot yet command the 22 joints of a hand.</p>
       <div class="stepper" id="stepper" role="group" aria-label="Step of the method"></div>
       <ol class="walkthrough" id="walkthrough">
@@ -124,7 +134,7 @@
         </li>
         <li>
           <div class="words">
-            <h3>Practice closes the loop.</h3>
+            <h3>Learning closes the loop.</h3>
             <p>Reinforcement learning trains a policy that corrects the planned motion as it runs, under randomized dynamics and random pushes. That policy runs on the real hand.</p>
             <p class="out">Policy<span><a href="#manipulation">see it on the real hand</a></span></p>
           </div>
@@ -136,33 +146,33 @@
     <section id="grasping">
       <h2 class="reveal">Functional grasping</h2>
       <p class="lead reveal">Each object is picked up the way it is used.</p>
-      <div class="grid two">
+      <div class="grid">
         <figure class="card reveal">
           <div class="frame"><video data-src="videos/grasping/mug" muted loop playsinline controls preload="metadata"></video></div>
-          <figcaption>Mug</figcaption>
+          <figcaption class="grasping"><svg class="icon" aria-hidden="true"><use href="icons.svg#mug"/></svg>Mug</figcaption>
         </figure>
         <figure class="card reveal">
           <div class="frame"><video data-src="videos/grasping/pan" muted loop playsinline controls preload="metadata"></video></div>
-          <figcaption>Pan</figcaption>
+          <figcaption class="grasping"><svg class="icon" aria-hidden="true"><use href="icons.svg#pan"/></svg>Pan</figcaption>
         </figure>
         <figure class="card reveal">
           <div class="frame"><video data-src="videos/grasping/bowl" muted loop playsinline controls preload="metadata"></video></div>
-          <figcaption>Bowl</figcaption>
+          <figcaption class="grasping"><svg class="icon" aria-hidden="true"><use href="icons.svg#bowl"/></svg>Bowl</figcaption>
         </figure>
         <figure class="card reveal">
           <div class="frame"><video data-src="videos/grasping/plate" muted loop playsinline controls preload="metadata"></video></div>
-          <figcaption>Plate</figcaption>
+          <figcaption class="grasping"><svg class="icon" aria-hidden="true"><use href="icons.svg#plate"/></svg>Plate</figcaption>
         </figure>
         <figure class="card reveal">
           <div class="frame"><video data-src="videos/grasping/marker" muted loop playsinline controls preload="metadata"></video></div>
-          <figcaption>Marker</figcaption>
+          <figcaption class="grasping"><svg class="icon" aria-hidden="true"><use href="icons.svg#marker"/></svg>Marker</figcaption>
         </figure>
       </div>
     </section>
 
     <section id="tasks">
-      <h2 class="reveal">One language, <em>many tasks.</em></h2>
-      <p class="lead reveal">Each clip is a solved plan, played in simulation. Pick one.</p>
+      <h2 class="reveal">More tasks <em>in simulation.</em></h2>
+      <p class="lead reveal">Each clip is a solved plan. Pick one.</p>
       <div class="player">
         <video id="player" muted loop playsinline aria-label="The chosen task"></video>
         <div>
@@ -223,7 +233,7 @@
   </dialog>
 
   <footer>
-    <p>CoPro &middot; 2026</p>
+    <p>Contact Process &middot; 2026</p>
   </footer>
 </body>
 </html>

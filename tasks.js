@@ -11,7 +11,9 @@ const pick = (task, button) => {
   player.src = `videos/tasks/${task.name}${AV1 ? ".av1" : ""}.mp4`;
   player.play();
   document.getElementById("player-title").textContent = task.title;
-  document.getElementById("player-group").textContent = GROUPS[task.group];
+  const group = document.getElementById("player-group");
+  group.textContent = GROUPS[task.group];
+  group.className = task.group;
   document.getElementById("player-strategy").textContent = task.strategy;
 };
 
@@ -22,7 +24,7 @@ const near = new IntersectionObserver(
     const response = await fetch("videos/tasks/tasks.json");
     const found = await response.json();
     for (const [group, name] of Object.entries(GROUPS)) {
-      const row = make("div", "row", make("div", "", document.getElementById("wall"), `<h3>${name}</h3>`));
+      const row = make("div", "row", make("div", group, document.getElementById("wall"), `<h3>${name}</h3>`));
       for (const task of found.filter((one) => one.group === group)) {
         const button = make("button", "", row, `<img src="videos/tasks/${task.name}.jpg" width="352" height="304" alt="${task.title}">`);
         button.title = task.title;
