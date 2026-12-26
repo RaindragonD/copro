@@ -8,7 +8,6 @@ const ICONS = {
   play: '<svg width="14" height="16"><path d="M1 0l13 8-13 8z"/></svg>',
   pause: '<svg width="14" height="16"><path d="M0 0h5v16H0zM9 0h5v16H9z"/></svg>',
 };
-const END = 1200; // ms the last frame is shown before the video starts over
 
 const make = (tag, className, parent, html = "") => {
   const element = document.createElement(tag);
@@ -22,7 +21,7 @@ class Walk {
   constructor(dialog, data) {
     Object.assign(this, data);
     this.dialog = dialog;
-    this.held = false; // paused by the reader
+    this.held = false; // paused by the reader, or at the end
     this.followed = this.pinned = null; // the finger pointed at, and the one clicked
     this.build(dialog.querySelector(".steps"));
     this.stages = {};
@@ -30,23 +29,25 @@ class Walk {
       const video = dialog.querySelector(`.${name} video`);
       const labels = this.contacts.map(() => make("span", "contact", video.parentElement));
       this.stages[name] = { name, video, labels };
-      video.addEventListener("ended", () => {
-        this.restart = setTimeout(() => {
-          this.seek(0);
-          this.play();
-        }, END);
+      video.addEventListener("ended", () => this.hold());
+      video.parentElement.querySelector(".replay").addEventListener("click", () => {
+        this.held = false;
+        this.play();
       });
     }
     this.stage = this.stages.process;
   }
 
-  // Follows the dialog: closed, or on the stage it shows, from where the last one was.
+  // Follows the dialog: closed, or on the stage it shows, from where the last one was, or
+  // from the start if that was the end.
   update() {
     cancelAnimationFrame(this.drawing);
     this.pause();
     const stage = this.stages[this.dialog.dataset.stage];
     if (!this.dialog.open || !stage) return;
-    stage.video.currentTime = this.stage.video.currentTime;
+    const { ended, currentTime } = this.stage.video;
+    if (ended) this.held = false;
+    stage.video.currentTime = ended ? 0 : currentTime;
     this.stage = stage;
     if (!this.held) this.play();
     this.draw();
@@ -136,7 +137,6 @@ class Walk {
     this.pause();
   }
   seek(t) {
-    clearTimeout(this.restart);
     this.stage.video.currentTime = t;
   }
   play() {
@@ -145,7 +145,6 @@ class Walk {
     this.button.ariaLabel = "Pause";
   }
   pause() {
-    clearTimeout(this.restart);
     this.stage.video.pause();
     this.button.innerHTML = ICONS.play;
     this.button.ariaLabel = "Play";

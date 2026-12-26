@@ -40,6 +40,7 @@ encode() { # input output (without extension) filtergraph (outputs [v], [a]) [in
 LABEL="fontfile=$FONT:fontcolor=white:fontsize=48:box=1:boxcolor=black@0.45:boxborderw=16"
 clock() { echo "drawtext=$LABEL:x=32:y=32:text='%{eif\:trunc(t/60)\:d}\:%{eif\:mod(trunc(t),60)\:d\:2}'"; }
 speed() { (($1 > 1)) && echo "drawtext=$LABEL:x=w-tw-32:y=32:text='$1×'" || echo null; }
+unlabelled() { echo null; }
 
 retime() { # label segment... -> a filtergraph from [vin], [ain] to [v], [a]
   # A segment is start:end:speed[:shown]: the recording from start to end (empty: its end)
@@ -62,10 +63,6 @@ retime() { # label segment... -> a filtergraph from [vin], [ain] to [v], [a]
 
 # The marker-spinning camera is portrait; a square around the hand.
 PEN_CROP="crop=1080:1080:0:780"
-# The screwing inset: the screw and the block at 2x, framed in white, over the empty wall at
-# the top left.
-INSET="crop=320:180:735:690,scale=640:360:flags=lanczos,pad=648:368:4:4:white"
-
 # 1. Highlights, at full resolution.
 # Hammering: the edited recording of the trials, already sped up 8x where its corner label says
 # so (HAMMER_FAST, measured from the label). Real time for 25 s, then 8x throughout: its 1x
@@ -93,18 +90,62 @@ encode $PEN $OUT/highlights/marker \
   "[0:v]$SDR,$PEN_CROP,$(clock)[vin];$(audio $PEN)anull[ain];
    $(retime speed 0:8:1 8:52:4 52:60:1)"
 
+# Screwing: real time until the screwdriver is on the screw, then 16x. From when it gets there, an
+# inset over the empty wall at the top left shows the 107 pixels around the screw at 4.9x; the
+# same blue frames both. The camera is still, so each picture of the inset is cleaned with its
+# neighbours in time before it is enlarged by a learned upscaler. The block lies askew in the
+# recording: the corners given to `perspective` follow its edges, so it stands level.
+# Two lines beside the screw's head show how far it goes in: "start" stays where the head's top is
+# at the first turn, "now" goes down with it (tracked in the inset: a steady 41 pixels).
 SCREW=$RAW/screw.MOV
+SCREW_CLOSE=$RAW/screw_close.mkv
+SCREW_INSET=(17.5:19:1 19::16)
+SCREW_AT=9.5 # when the inset appears in the cut video
+SCREW_TURNS=11.4:16.17 # the first and the last turn in the cut video
+BLUE=0x69b3e7
+START_Y=104
+NOW_Y="$START_Y+41*clip((t-${SCREW_TURNS%:*})/(${SCREW_TURNS#*:}-${SCREW_TURNS%:*}),0,1)"
+MARK="fontfile=$FONT:fontsize=34:x=505-tw"
+if [[ $OUT/highlights/screw == *$ONLY* ]]; then
+  ffmpeg -v error -y -i $SCREW -filter_complex \
+    "[0:v]$SDR,crop=240:240:780:650,
+     atadenoise=0a=0.06:0b=0.12:1a=0.06:1b=0.12:2a=0.06:2b=0.12:s=17[vin];
+     $(audio $SCREW)anull[ain];$(retime unlabelled "${SCREW_INSET[@]}");[a]anullsink" \
+    -map "[v]" -c:v ffv1 $RAW/screw_small.mkv
+  uv run -q scripts/upscale.py $RAW/screw_small.mkv $SCREW_CLOSE
+  rm $RAW/screw_small.mkv
+fi
 encode $SCREW $OUT/highlights/screw \
-  "[0:v]$SDR,split[full][zoom];[zoom]$INSET[inset];[full][inset]overlay=40:40[vin];
-   $(audio $SCREW)anull[ain];$(retime speed 8:30:1 30::16)"
+  "[0:v]$SDR[vin];$(audio $SCREW)anull[ain];
+   $(retime speed "8:${SCREW_INSET[0]%%:*}:1" "${SCREW_INSET[@]}");
+   [v]drawbox=x=846:y=699:w=116:h=116:color=$BLUE:t=3:enable='gte(t,$SCREW_AT)'[marked];
+   movie=$SCREW_CLOSE,perspective=180:133:820:187:156:773:796:827:interpolation=cubic,
+   crop=640:640:170:80,scale=520:520:flags=lanczos,setpts=PTS+$SCREW_AT/TB,
+   drawbox=x=335:y=$START_Y:w=170:h=4:color=white:t=fill,
+   drawtext=$MARK:fontcolor=white:y=$START_Y-10-ascent:text=start,
+   drawtext=$MARK:fontcolor=$BLUE:y='$NOW_Y+12':text=now[close];
+   color=$BLUE:s=170x4:r=30[line];[close][line]overlay=x=335:y='$NOW_Y':shortest=1,
+   pad=530:530:5:5:$BLUE,format=yuva420p,fade=in:st=$SCREW_AT:d=0.4:alpha=1[inset];
+   [marked][inset]overlay=40:40,format=yuv420p[v]"
 
-# 2. Functional grasping: 4:3, cropped to the hand and the object.
-grasp() { # name input crop
-  encode $RAW/grasp/$2 $OUT/grasping/$1 \
-    "[0:v]$SDR,$3,scale=960:720:flags=lanczos,setsar=1[v];$(audio $RAW/grasp/$2)anull[a]"
+# 2. Functional grasping: 4:3, close on the hand and the object, and level. The cameras stand still but
+# look at the table askew, so each picture is turned the way the camera would have to be for the
+# table's rails to run level (their vanishing point gives the turn; most of it for the scissors and
+# the pan, which have no room for all). The four corners are the view's in the recording: top left,
+# top right, bottom left, bottom right.
+# The hand and the object are then brought out from a blurred, faded background.
+grasp() { # name input corners [input options...]
+  [[ $OUT/grasping/$1 == *$ONLY* ]] || return 0
+  local level=$RAW/grasp/$1_level.mkv front=$RAW/grasp/$1_front.mkv
+  ffmpeg -v error -y "${@:4}" -i $RAW/grasp/$2 -an -c:v ffv1 -vf \
+    "$SDR,perspective=$3:interpolation=cubic,scale=960:720:flags=lanczos,setsar=1,fps=30" $level
+  uv run -q scripts/highlight.py $1 $level $front
+  encode $RAW/grasp/$2 $OUT/grasping/$1 "movie=$front[v];$(audio $RAW/grasp/$2)anull[a]" "${@:4}"
+  rm $level $front
 }
-grasp bowl bowl.mov "crop=1149:862:38:0"
-grasp mug cup.MOV "crop=1440:1080:400:0"
-grasp pan pan.mov "crop=1315:986:40:0"
-grasp plate plate.MOV "crop=1440:1080:400:0"
-grasp marker marker.MOV "crop=1440:1080:240:0"
+grasp bowl bowl.mov 333:189:1056:114:366:712:1095:691
+grasp mug cup.MOV 655:421:1514:378:676:1037:1538:1054
+grasp pan pan.mov 347:343:1132:339:337:909:1119:982
+grasp plate plate.MOV 570:259:1484:221:568:911:1482:967
+grasp marker marker.MOV 720:167:1717:181:672:851:1656:978
+grasp scissors scissors.MOV 682:191:1724:221:623:901:1646:1068 -t 10

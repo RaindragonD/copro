@@ -9,7 +9,6 @@ const pick = (task, button) => {
   button.ariaPressed = "true";
   player.poster = `videos/tasks/${task.name}.jpg`;
   player.src = `videos/tasks/${task.name}${AV1 ? ".av1" : ""}.mp4`;
-  player.play();
   document.getElementById("player-title").textContent = task.title;
   const group = document.getElementById("player-group");
   group.textContent = GROUPS[task.group];
@@ -28,10 +27,14 @@ const near = new IntersectionObserver(
       for (const task of found.filter((one) => one.group === group)) {
         const button = make("button", "", row, `<img src="videos/tasks/${task.name}.jpg" width="352" height="304" alt="${task.title}">`);
         button.title = task.title;
-        button.addEventListener("click", () => pick(task, button));
+        button.addEventListener("click", () => {
+          pick(task, button);
+          player.play();
+        });
       }
     }
     pick(found.find((task) => task.name === "plate_bamboo"), document.querySelector("#wall button:has([src*=plate_bamboo])"));
+    playback.observe(player);
   },
   { rootMargin: "600px" },
 );

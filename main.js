@@ -6,6 +6,20 @@ document.querySelectorAll("video[data-src]").forEach((video) => {
     `<source src="${src}.mp4" type="video/mp4">`;
 });
 
+// A video that has ended shows a button over its last frame to play it again.
+document.querySelectorAll("video").forEach((video) => {
+  const replay = document.createElement("button");
+  replay.type = "button";
+  replay.className = "replay";
+  replay.ariaLabel = "Replay";
+  replay.hidden = true;
+  replay.innerHTML = '<svg aria-hidden="true"><use href="icons.svg#replay"/></svg>';
+  replay.addEventListener("click", () => video.play());
+  video.addEventListener("ended", () => (replay.hidden = false));
+  for (const event of ["play", "seeking"]) video.addEventListener(event, () => (replay.hidden = true));
+  video.after(replay);
+});
+
 // Stagger the entrance of siblings that reveal together.
 document.querySelectorAll(".grid").forEach((grid) =>
   [...grid.children].forEach((child, i) => child.style.setProperty("--i", i % 3)),
@@ -23,15 +37,17 @@ const reveal = new IntersectionObserver(
 );
 document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
 
-// A video plays only while it is on screen (the stepped ones are played by process.js).
+// A video plays only while it is on screen, and once: it stops at its end (process.js
+// plays the stepped ones, and tasks.js hands over its player once it has a task).
 const playback = new IntersectionObserver(
   (entries) =>
-    entries.forEach((entry) =>
-      entry.isIntersecting ? entry.target.play() : entry.target.pause(),
-    ),
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) target.pause();
+      else if (!target.ended) target.play();
+    }),
   { threshold: 0.4 },
 );
-document.querySelectorAll("video:not(.stepped)").forEach((video) => playback.observe(video));
+document.querySelectorAll("video:not(.stepped, #player)").forEach((video) => playback.observe(video));
 
 const tabs = document.querySelectorAll(".tabs button");
 tabs.forEach((tab) =>

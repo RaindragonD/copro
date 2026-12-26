@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=24">
-  <script src="main.js?v=24" defer></script>
-  <script src="process.js?v=24" defer></script>
-  <script src="tasks.js?v=24" defer></script>
+  <link rel="stylesheet" href="style.css?v=26">
+  <script src="main.js?v=26" defer></script>
+  <script src="process.js?v=26" defer></script>
+  <script src="tasks.js?v=26" defer></script>
 </head>
 <body>
   <nav class="menu" aria-label="Sections">
@@ -45,12 +45,12 @@
       <p class="lead reveal">On the real hand. Sped-up stretches are marked in the corner.</p>
       <div class="tabs" role="group" aria-label="Task">
         <button type="button" class="tool_use" data-panel="hammer" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="icons.svg#hammer"/></svg>Hammering</button>
-        <button type="button" class="tool_use" data-panel="screw" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#screwdriver"/></svg>Driving a screw</button>
         <button type="button" class="in_hand" data-panel="marker" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#marker"/></svg>Marker spinning</button>
+        <button type="button" class="tool_use" data-panel="screw" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#screwdriver"/></svg>Driving a screw</button>
       </div>
       <div class="panel" id="hammer">
         <figure class="card">
-          <div class="frame"><video data-src="videos/highlights/hammer" muted loop playsinline controls preload="metadata"></video></div>
+          <div class="frame"><video data-src="videos/highlights/hammer" muted playsinline controls preload="metadata"></video></div>
           <figcaption>The policy on the real hand, eight trials</figcaption>
         </figure>
         <nav class="stages" aria-label="Hammering, stage by stage">
@@ -59,15 +59,9 @@
           <a href="#hammer-policy">Simulated policy</a>
         </nav>
       </div>
-      <div class="panel" id="screw" hidden>
-        <figure class="card">
-          <div class="frame"><video data-src="videos/highlights/screw" muted loop playsinline controls preload="metadata"></video></div>
-          <figcaption>On the real hand</figcaption>
-        </figure>
-      </div>
       <div class="panel" id="marker" hidden>
         <figure class="card">
-          <div class="frame"><video data-src="videos/highlights/marker" muted loop playsinline controls preload="metadata"></video></div>
+          <div class="frame"><video data-src="videos/highlights/marker" muted playsinline controls preload="metadata"></video></div>
           <figcaption>The policy on the real hand, one minute</figcaption>
         </figure>
         <nav class="stages" aria-label="Marker spinning, stage by stage">
@@ -75,6 +69,12 @@
           <a href="#marker-plan">Planned motion</a>
           <a href="#marker-policy">Simulated policy</a>
         </nav>
+      </div>
+      <div class="panel" id="screw" hidden>
+        <figure class="card">
+          <div class="frame"><video data-src="videos/highlights/screw" muted playsinline controls preload="metadata"></video></div>
+          <figcaption>On the real hand</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -110,7 +110,7 @@
               <p>It lists the equilibria to pass through, and at each one which parts of the hand touch the object, where, and why.</p>
               <a class="more" href="#hammer-process">Explore the contact process</a>
             </div>
-            <video data-src="videos/process/hammer-process" poster="videos/process/hammer-start.jpg" muted loop playsinline preload="none" aria-label="The contacts of each step appear as pins on the hammer"></video>
+            <div class="frame"><video data-src="videos/process/hammer-process" poster="videos/process/hammer-start.jpg" muted playsinline preload="none" aria-label="The contacts of each step appear as pins on the hammer"></video></div>
           </li>
           <li>
             <div class="words">
@@ -118,7 +118,7 @@
               <p>At each equilibrium it finds a hand posture and the finger forces that hold the object, and tests them in simulation. Then it plans the motion from one to the next.</p>
               <a class="more" href="#hammer-plan">Explore the planned motion</a>
             </div>
-            <video data-src="videos/process/hammer-plan" poster="videos/process/hammer-reach.jpg" muted loop playsinline preload="none" aria-label="The hand carries out the planned motion"></video>
+            <div class="frame"><video data-src="videos/process/hammer-plan" poster="videos/process/hammer-reach.jpg" muted playsinline preload="none" aria-label="The hand carries out the planned motion"></video></div>
           </li>
           <li>
             <div class="words">
@@ -139,7 +139,7 @@
               <p>Reinforcement learning trains a policy that corrects the planned motion as it runs, under randomized dynamics and random pushes. That policy runs on the real hand.</p>
               <a class="more" href="#manipulation">See it on the real hand</a>
             </div>
-            <video data-src="videos/process/hammer-policy" poster="videos/process/hammer-face-down.jpg" muted loop playsinline preload="none" aria-label="The policy picks the hammer up and swings it in simulation"></video>
+            <div class="frame"><video data-src="videos/process/hammer-policy" poster="videos/process/hammer-face-down.jpg" muted playsinline preload="none" aria-label="The policy picks the hammer up and swings it in simulation"></video></div>
           </li>
         </ol>
         <button type="button" class="next" id="next">Next step</button>
@@ -151,24 +151,28 @@
       <p class="lead reveal">Each object is picked up the way it is used.</p>
       <div class="grid">
         <figure class="card reveal">
-          <div class="frame"><video data-src="videos/grasping/mug" muted loop playsinline controls preload="metadata"></video></div>
+          <div class="frame"><video data-src="videos/grasping/mug" muted playsinline controls preload="metadata"></video></div>
           <figcaption class="grasping"><svg class="icon" aria-hidden="true"><use href="icons.svg#mug"/></svg>Mug</figcaption>
         </figure>
         <figure class="card reveal">
-          <div class="frame"><video data-src="videos/grasping/pan" muted loop playsinline controls preload="metadata"></video></div>
+          <div class="frame"><video data-src="videos/grasping/pan" muted playsinline controls preload="metadata"></video></div>
           <figcaption class="grasping"><svg class="icon" aria-hidden="true"><use href="icons.svg#pan"/></svg>Pan</figcaption>
         </figure>
         <figure class="card reveal">
-          <div class="frame"><video data-src="videos/grasping/bowl" muted loop playsinline controls preload="metadata"></video></div>
+          <div class="frame"><video data-src="videos/grasping/bowl" muted playsinline controls preload="metadata"></video></div>
           <figcaption class="grasping"><svg class="icon" aria-hidden="true"><use href="icons.svg#bowl"/></svg>Bowl</figcaption>
         </figure>
         <figure class="card reveal">
-          <div class="frame"><video data-src="videos/grasping/plate" muted loop playsinline controls preload="metadata"></video></div>
+          <div class="frame"><video data-src="videos/grasping/plate" muted playsinline controls preload="metadata"></video></div>
           <figcaption class="grasping"><svg class="icon" aria-hidden="true"><use href="icons.svg#plate"/></svg>Plate</figcaption>
         </figure>
         <figure class="card reveal">
-          <div class="frame"><video data-src="videos/grasping/marker" muted loop playsinline controls preload="metadata"></video></div>
+          <div class="frame"><video data-src="videos/grasping/marker" muted playsinline controls preload="metadata"></video></div>
           <figcaption class="grasping"><svg class="icon" aria-hidden="true"><use href="icons.svg#marker"/></svg>Marker</figcaption>
+        </figure>
+        <figure class="card reveal">
+          <div class="frame"><video data-src="videos/grasping/scissors" muted playsinline controls preload="metadata"></video></div>
+          <figcaption class="grasping"><svg class="icon" aria-hidden="true"><use href="icons.svg#scissors"/></svg>Scissors</figcaption>
         </figure>
       </div>
     </section>
@@ -177,7 +181,7 @@
       <h2 class="reveal">More tasks <em>in simulation.</em></h2>
       <p class="lead reveal">Each clip is a solved plan. Pick one.</p>
       <div class="player">
-        <video id="player" muted loop playsinline aria-label="The chosen task"></video>
+        <div class="frame"><video id="player" muted playsinline aria-label="The chosen task"></video></div>
         <div>
           <h3 id="player-title"></h3>
           <p id="player-group"></p>
@@ -205,7 +209,7 @@
         <figcaption>Motion planned in simulation</figcaption>
       </figure>
       <figure class="card policy">
-        <div class="frame"><video data-src="videos/process/hammer-policy" muted loop playsinline controls preload="none"></video></div>
+        <div class="frame"><video data-src="videos/process/hammer-policy" muted playsinline controls preload="none"></video></div>
         <figcaption>The policy in simulation, without a block</figcaption>
       </figure>
       <div class="steps"></div>
@@ -228,7 +232,7 @@
         <figcaption>Motion planned in simulation</figcaption>
       </figure>
       <figure class="card policy">
-        <div class="frame"><video data-src="videos/process/marker-policy" muted loop playsinline controls preload="none"></video></div>
+        <div class="frame"><video data-src="videos/process/marker-policy" muted playsinline controls preload="none"></video></div>
         <figcaption>The policy in simulation</figcaption>
       </figure>
       <div class="steps"></div>

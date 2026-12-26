@@ -165,8 +165,7 @@ blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--p292); 
 .more { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 16px; border-radius: 10px; background: var(--p292-light); color: #1d3a4f; font-weight: 500; font-size: 14px; line-height: 1.4; text-decoration: none; transition: background 0.2s var(--ease); }
 .more::before { content: ""; border-left: 8px solid var(--p292-strong); border-block: 5px solid transparent; } /* play */
 .more:hover { background: #cfe6f7; }
-.walkthrough video, .walkthrough > li > img { display: block; width: 100%; height: auto; aspect-ratio: 880 / 760; }
-.walkthrough > li > img { aspect-ratio: 880 / 500; object-fit: cover; object-position: bottom; }
+.walkthrough > li > img { display: block; width: 100%; height: auto; aspect-ratio: 880 / 500; object-fit: cover; object-position: bottom; }
 
 .log { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.45; }
 .log li { display: grid; grid-template-columns: 84px 1fr; padding: 14px 18px; border-radius: 10px; background: #f5f8fa; }
@@ -189,7 +188,6 @@ blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--p292); 
 /* The simulated tasks: one player over a wall of pictures, all on one screen. */
 #tasks { min-height: calc(100svh - 188px); } /* with the footer, so that the menu can bring it to the top */
 .player { display: grid; grid-template-columns: 3fr 2fr; gap: 36px; align-items: center; max-width: 780px; margin: 0 auto 16px; }
-.player video { display: block; width: 100%; aspect-ratio: 704 / 608; }
 #player-group { margin: 4px 0 16px; color: var(--group); font-weight: 500; font-size: 15px; }
 #player-strategy { font-size: 15px; line-height: 1.55; }
 .wall { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 48px; }
@@ -201,7 +199,7 @@ blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--p292); 
 .wall button[aria-pressed="true"] { border-color: var(--group); }
 @media (max-width: 760px) {
   .player { grid-template-columns: 1fr; gap: 12px; }
-  .player > div { min-height: 300px; }
+  .player > div:last-child { min-height: 300px; }
   .wall button { width: 80px; }
 }
 
@@ -221,12 +219,34 @@ blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--p292); 
   font-size: 15px;
 }
 .frame {
+  position: relative;
   border-radius: 10px;
   overflow: hidden;
 }
 .frame > video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 
 .grid .frame > video { aspect-ratio: 4 / 3; }
+.walkthrough .frame > video { aspect-ratio: 880 / 760; }
+.player .frame > video { aspect-ratio: 704 / 608; }
+
+/* Over the last frame of a video that has ended. */
+.replay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 60px;
+  height: 60px;
+  margin: auto;
+  padding: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s var(--ease);
+}
+.replay:hover { background: var(--p292-strong); }
+.replay svg { display: block; width: 100%; height: 100%; }
 
 /* A tab per task: its video, and links to the stages behind its policy. */
 .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
@@ -328,7 +348,6 @@ dialog[data-stage="policy"] :is(.process, .plan, .steps) { display: none; }
 @media (max-width: 620px) { .sheet { padding: 18px 16px; } }
 
 /* Contact labels over the videos, placed by process.js. */
-.stage { position: relative; }
 .stage .contact {
   position: absolute;
   transform: translate(-50%, -50%);
