@@ -250,7 +250,7 @@ blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--p292); 
 .replay svg { display: block; width: 100%; height: 100%; }
 
 /* A tab per task: its video, and links to the stages behind its policy. */
-.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 26px 0 28px; }
 .tabs button {
   padding: 8px 20px;
   border: 1px solid var(--rule);

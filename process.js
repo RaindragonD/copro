@@ -1,8 +1,8 @@
 // The stages behind a task's policy, each opened by its link, `#<task>-<stage>`: the contact
 // process and the plan share one clock, and have the step bar and the contact labels, drawn
-// from videos/process/<task>.json: `steps` (when each step's motion starts, arrives and its
-// rest ends, s) and `contacts` (each finger's state by frame, 0 none, 1 kept, 2 made, and its
-// place in both videos, in thousandths). The simulated policy is a plain video.
+// from videos/process/<task>.json: `steps` (each with the `time` it is reached, s) and
+// `contacts` (each finger's state by frame, 0 none, 1 kept, 2 made, and its place in both
+// videos, in thousandths). The simulated policy is a plain video.
 
 const ICONS = {
   play: '<svg width="14" height="16"><path d="M1 0l13 8-13 8z"/></svg>',
@@ -118,19 +118,20 @@ class Walk {
 
   // How far along the steps the time `t` is, in steps, and back.
   placeAt(t) {
-    const k = this.steps.findLastIndex((step) => t >= step.left);
-    const { left, arrival } = this.steps[k];
-    return k ? k - 1 + Math.min(1, (t - left) / (arrival - left)) : 0;
+    const k = this.steps.findIndex((step) => t < step.time);
+    if (k < 1) return k ? this.steps.length - 1 : 0; // past the last, or before the first
+    const from = this.steps[k - 1].time;
+    return k - 1 + (t - from) / (this.steps[k].time - from);
   }
   timeAt(place) {
     const k = Math.min(Math.floor(place), this.steps.length - 2);
-    const { left, arrival } = this.steps[k + 1];
-    return left + (place - k) * (arrival - left);
+    const from = this.steps[k].time;
+    return from + (place - k) * (this.steps[k + 1].time - from);
   }
 
   show(k) {
     this.hold();
-    this.seek((this.steps[k].arrival + this.steps[k].reached) / 2);
+    this.seek(this.steps[k].time);
   }
   hold() {
     this.held = true;
@@ -157,7 +158,7 @@ class Walk {
     const count = this.steps.length;
     this.done.style.width = `${(100 * place) / count}%`;
     this.head.style.left = `${(100 * (place + 0.5)) / count}%`;
-    // The step being moved to, or rested at.
+    // The step being moved to.
     const current = Math.ceil(place - 0.01);
     this.marks.forEach((mark, k) => {
       mark.classList.toggle("passed", k <= place + 0.01);
