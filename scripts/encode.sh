@@ -133,15 +133,10 @@ encode $SCREW $OUT/highlights/screw \
 # table's rails to run level (their vanishing point gives the turn; most of it for the scissors and
 # the pan, which have no room for all). The four corners are the view's in the recording: top left,
 # top right, bottom left, bottom right.
-# The hand and the object are then brought out from a blurred, faded background.
 grasp() { # name input corners [input options...]
-  [[ $OUT/grasping/$1 == *$ONLY* ]] || return 0
-  local level=$RAW/grasp/$1_level.mkv front=$RAW/grasp/$1_front.mkv
-  ffmpeg -v error -y "${@:4}" -i $RAW/grasp/$2 -an -c:v ffv1 -vf \
-    "$SDR,perspective=$3:interpolation=cubic,scale=960:720:flags=lanczos,setsar=1,fps=30" $level
-  uv run -q scripts/highlight.py $1 $level $front
-  encode $RAW/grasp/$2 $OUT/grasping/$1 "movie=$front[v];$(audio $RAW/grasp/$2)anull[a]" "${@:4}"
-  rm $level $front
+  encode $RAW/grasp/$2 $OUT/grasping/$1 \
+    "[0:v]$SDR,perspective=$3:interpolation=cubic,scale=960:720:flags=lanczos,setsar=1[v];
+     $(audio $RAW/grasp/$2)anull[a]" "${@:4}"
 }
 grasp bowl bowl.mov 333:189:1056:114:366:712:1095:691
 grasp mug cup.MOV 655:421:1514:378:676:1037:1538:1054

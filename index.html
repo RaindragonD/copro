@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact Process: Dexterous Manipulation with Coding Agents</title>
-  <meta name="description" content="A coding agent chooses the contacts of a dexterous task; planning and reinforcement learning turn them into a policy for a robot hand, without demonstrations.">
+  <meta name="description" content="A coding agent chooses the contacts of a dexterous task; motion planning and reinforcement learning turn them into a policy for a robot hand, without demonstrations.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -79,8 +79,8 @@
     </section>
 
     <section id="process">
-      <h2 class="reveal">A contact process is a sequence of <em>moments of rest.</em></h2>
-      <p class="lead reveal">To pick up a hammer, we tip it, bring the fingers under, and close the grip. At each pause, the contacts hold the hammer in a stable force equilibrium.</p>
+      <h2 class="reveal">A contact process is a sequence of <em>stable force equilibria.</em></h2>
+      <p class="lead reveal">To pick up a hammer, we tip it, bring the fingers under, and close the grip. At each pause, the contact forces balance the hammer’s weight and keep it at rest.</p>
       <ol class="rests reveal">
         <li><img src="videos/process/hammer-tilt.jpg" width="440" height="380" loading="lazy" alt="The hand holding the hammer at rest: tilt">tilt</li>
         <li><img src="videos/process/hammer-reach.jpg" width="440" height="380" loading="lazy" alt="The hand holding the hammer at rest: reach">reach</li>
@@ -90,7 +90,7 @@
         <li><img src="videos/process/hammer-face-down.jpg" width="440" height="380" loading="lazy" alt="The hand holding the hammer at rest: face down">face down</li>
       </ol>
 
-      <h3 class="part reveal">The agent chooses the contacts. <em>Planning and learning</em> move the hand.</h3>
+      <h3 class="part reveal">The agent chooses the contacts. <em>Motion planning and reinforcement learning</em> turn them into a policy.</h3>
       <p class="lead reveal">A coding agent can reason about what holds an object. It cannot yet command the 22 joints of a hand.</p>
       <div class="stepper" id="stepper" role="group" aria-label="Step of the method"></div>
       <div class="walk">
